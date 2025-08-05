@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant Contrat de Location - Maroc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        .form-section h3 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+        .progress-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+        .download-section {
+            background: #e8f5e8;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #28a745;
+        }
+        .loading {
+            display: none;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="main-container p-5">
+                    <!-- Header -->
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 fw-bold text-primary mb-3">
+                            <i class="fas fa-home me-3"></i>
+                            Assistant Contrat de Location
+                        </h1>
+                        <p class="lead text-muted">Générez facilement vos contrats de location au Maroc</p>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress mb-4" style="height: 8px;">
+                        <div class="progress-bar" role="progressbar" style="width: 0%" id="progressBar"></div>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="contractForm">
+                        <!-- Section 1: Informations du Locataire -->
+                        <div class="form-section" id="section1">
+                            <h3><i class="fas fa-user me-2"></i>Informations du Locataire</h3>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="locataire_nom" class="form-label">Nom et Prénom *</label>
+                                    <input type="text" class="form-control" id="locataire_nom" name="locataire_nom" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="locataire_cin" class="form-label">CIN *</label>
+                                    <input type="text" class="form-control" id="locataire_cin" name="locataire_cin" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="locataire_adresse" class="form-label">Adresse *</label>
+                                    <textarea class="form-control" id="locataire_adresse" name="locataire_adresse" rows="3" required></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="locataire_telephone" class="form-label">Téléphone *</label>
+                                    <input type="tel" class="form-control" id="locataire_telephone" name="locataire_telephone" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Informations du Propriétaire -->
+                        <div class="form-section" id="section2">
+                            <h3><i class="fas fa-user-tie me-2"></i>Informations du Propriétaire</h3>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="proprietaire_nom" class="form-label">Nom et Prénom *</label>
+                                    <input type="text" class="form-control" id="proprietaire_nom" name="proprietaire_nom" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="proprietaire_cin" class="form-label">CIN *</label>
+                                    <input type="text" class="form-control" id="proprietaire_cin" name="proprietaire_cin" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="proprietaire_adresse" class="form-label">Adresse *</label>
+                                    <textarea class="form-control" id="proprietaire_adresse" name="proprietaire_adresse" rows="3" required></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="proprietaire_telephone" class="form-label">Téléphone *</label>
+                                    <input type="tel" class="form-control" id="proprietaire_telephone" name="proprietaire_telephone" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Description du Bien -->
+                        <div class="form-section" id="section3">
+                            <h3><i class="fas fa-building me-2"></i>Description du Bien</h3>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="bien_type" class="form-label">Type de Bien *</label>
+                                    <select class="form-select" id="bien_type" name="bien_type" required>
+                                        <option value="Appartement">Appartement</option>
+                                        <option value="Maison">Maison</option>
+                                        <option value="Studio">Studio</option>
+                                        <option value="Villa">Villa</option>
+                                        <option value="Bureau">Bureau</option>
+                                        <option value="Local commercial">Local commercial</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="bien_surface" class="form-label">Surface (m²) *</label>
+                                    <input type="number" class="form-control" id="bien_surface" name="bien_surface" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="bien_etage" class="form-label">Étage</label>
+                                    <input type="text" class="form-control" id="bien_etage" name="bien_etage" placeholder="Ex: 2ème étage">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="bien_adresse" class="form-label">Adresse du Bien *</label>
+                                    <textarea class="form-control" id="bien_adresse" name="bien_adresse" rows="3" required></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="meuble" name="meuble">
+                                        <label class="form-check-label" for="meuble">
+                                            Bien meublé
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 4: Conditions de Location -->
+                        <div class="form-section" id="section4">
+                            <h3><i class="fas fa-money-bill-wave me-2"></i>Conditions de Location</h3>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="loyer_montant" class="form-label">Loyer Mensuel (MAD) *</label>
+                                    <input type="number" class="form-control" id="loyer_montant" name="loyer_montant" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="charges_montant" class="form-label">Charges (MAD)</label>
+                                    <input type="number" class="form-control" id="charges_montant" name="charges_montant" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="caution_montant" class="form-label">Caution (MAD) *</label>
+                                    <input type="number" class="form-control" id="caution_montant" name="caution_montant" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="date_debut" class="form-label">Date de Début *</label>
+                                    <input type="date" class="form-control" id="date_debut" name="date_debut" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="duree_mois" class="form-label">Durée (mois) *</label>
+                                    <select class="form-select" id="duree_mois" name="duree_mois" required>
+                                        <option value="6">6 mois</option>
+                                        <option value="12" selected>12 mois</option>
+                                        <option value="24">24 mois</option>
+                                        <option value="36">36 mois</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="paiement_frequence" class="form-label">Fréquence de Paiement *</label>
+                                    <select class="form-select" id="paiement_frequence" name="paiement_frequence" required>
+                                        <option value="Mensuel" selected>Mensuel</option>
+                                        <option value="Trimestriel">Trimestriel</option>
+                                        <option value="Semestriel">Semestriel</option>
+                                        <option value="Annuel">Annuel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">
+                                <i class="fas fa-file-contract me-2"></i>
+                                Générer le Contrat
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Loading Section -->
+                    <div class="loading text-center mt-4" id="loadingSection">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                        <p class="mt-3">Génération du contrat en cours...</p>
+                    </div>
+
+                    <!-- Download Section -->
+                    <div class="download-section" id="downloadSection" style="display: none;">
+                        <h4 class="text-success mb-3">
+                            <i class="fas fa-check-circle me-2"></i>
+                            Contrat généré avec succès !
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <a href="#" class="btn btn-success w-100" id="downloadWord">
+                                    <i class="fas fa-file-word me-2"></i>
+                                    Télécharger Word
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="#" class="btn btn-danger w-100" id="downloadPdf">
+                                    <i class="fas fa-file-pdf me-2"></i>
+                                    Télécharger PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alert Section -->
+                    <div id="alertSection"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contractForm');
+            const progressBar = document.getElementById('progressBar');
+            const loadingSection = document.getElementById('loadingSection');
+            const downloadSection = document.getElementById('downloadSection');
+            const alertSection = document.getElementById('alertSection');
+            const generateBtn = document.getElementById('generateBtn');
+
+            // Update progress bar based on form completion
+            function updateProgress() {
+                const requiredFields = form.querySelectorAll('[required]');
+                const filledFields = Array.from(requiredFields).filter(field => field.value.trim() !== '');
+                const progress = (filledFields.length / requiredFields.length) * 100;
+                progressBar.style.width = progress + '%';
+            }
+
+            // Add event listeners to all form fields
+            form.querySelectorAll('input, select, textarea').forEach(field => {
+                field.addEventListener('input', updateProgress);
+                field.addEventListener('change', updateProgress);
+            });
+
+            // Form submission
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Show loading
+                generateBtn.disabled = true;
+                loadingSection.style.display = 'block';
+                downloadSection.style.display = 'none';
+                
+                // Collect form data
+                const formData = new FormData(form);
+                const data = {};
+                
+                for (let [key, value] of formData.entries()) {
+                    if (key === 'meuble') {
+                        data[key] = value === 'on';
+                    } else {
+                        data[key] = value;
+                    }
+                }
+
+                try {
+                    const response = await fetch('/generate_contract', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        // Update download links
+                        document.getElementById('downloadWord').href = `/download/${result.word_file}`;
+                        document.getElementById('downloadPdf').href = `/download/${result.pdf_file}`;
+                        
+                        // Show download section
+                        downloadSection.style.display = 'block';
+                        
+                        // Show success message
+                        showAlert('success', result.message);
+                    } else {
+                        showAlert('danger', 'Erreur lors de la génération: ' + result.error);
+                    }
+                } catch (error) {
+                    showAlert('danger', 'Erreur de connexion: ' + error.message);
+                } finally {
+                    // Hide loading
+                    loadingSection.style.display = 'none';
+                    generateBtn.disabled = false;
+                }
+            });
+
+            function showAlert(type, message) {
+                alertSection.innerHTML = `
+                    <div class="alert alert-${type} alert-dismissible fade show mt-3" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            }
+
+            // Initialize progress
+            updateProgress();
+        });
+    </script>
+</body>
+</html> 
